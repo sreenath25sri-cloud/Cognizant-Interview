@@ -1,0 +1,116 @@
+Build an Event-Driven Claims Processing System using Spring Boot + Kafka
+ 
+🔧 Functional Requirements
+
+1. ClaimService (Producer)
+ 
+Endpoint: POST /api/claims
+
+Responsibilities:
+ 
+Accept claim request (patientId, providerId, amount, claimType)
+
+Validate request
+
+Publish event to Kafka of
+ 
+ 
+Must support Kafka transactions (exactly-once semantics)
+ 
+ 
+2. EligibilityService (Consumer + Producer)
+ 
+Consumes: claim.created
+
+Validates patient eligibility
+
+Publishes:
+ 
+claim.eligible
+
+claim.ineligible
+ 
+ 
+ 
+3. FraudDetectionService (Consumer + Producer)
+ 
+Consumes: claim.eligible
+
+Performs basic fraud checks (e.g., amount > threshold)
+
+Publishes:
+ 
+claim.flagged
+
+claim.approved
+ 
+ 
+ 
+4. NotificationService (Consumer)
+ 
+Consumes all events:
+ 
+claim.ineligible
+
+claim.flagged
+
+claim.approved
+ 
+ 
+Prints notification logs to console
+ 
+ 
+5. Dead Letter Handling
+ 
+If EligibilityService or FraudDetectionService fails:
+ 
+Send event to DLT topic: claim.dlt
+
+
+
+
+
+
+Prompt :-
+
+build an event driven claims processing system using springboot and kafka
+
+requirements
+1: ClaimService producer:
+-create rest endpoint POST api claims
+-accept request body with patientId, providereId, amount, claimType
+-validate request using jakarta validation
+-publish event to kafka topic: claim.created
+configure kafka producertransactions for exactly-once semantics
+
+2:EligibilityService
+-consume fromtopic claim.created
+-validate patient eligibility with simple mock logic
+-if eligible, publish to claim.eligible
+-if not eligible, publish to clacim.ineligible
+
+3:FraudDetectionService
+-Consume from topic claim.eligible
+-perform basic check: if amount>1000 publish claim.flagged
+-otherwise, publish claim.approved
+
+4:NotificationService
+-consume claim.ineligible, claim.flagged and claim.approved
+-Prints notification logs to console
+
+5:Dead Letter Handling
+- If EligibilityService or FraudDetectionService fails, retry and then send failed event to DLT topic claim.dlt
+
+Generate Complete SpringBoot Code weith
+-maven pom.xml dependencies
+-application.yml
+-DTOs/events
+-Controller
+-Produr services
+-Kafka listeners
+-Validation
+-Error handling with DeadLetterPublishingRecoverer
+-clear package structure
+ 
+
+ 

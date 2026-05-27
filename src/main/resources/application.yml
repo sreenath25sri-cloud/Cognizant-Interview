@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: claims-demo
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      transaction-id-prefix: tx-
+
+claims:
+  topics:
+    created: claim.created
+    eligible: claim.eligible
+    ineligible: claim.ineligible
+    approved: claim.approved
+    flagged: claim.flagged
+    dlt: claim.dlt
+
+logging:
+  level:
+    root: INFO
+    com.sample.demo: DEBUG
